@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor Sites — Websites that hold your customers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0F1A;
+    --ink-2:#111928;
+    --ink-3:#1A2436;
+    --paper:#F5F2EA;
+    --paper-2:#EDE8DC;
+    --line-dark: rgba(237,238,242,0.12);
+    --line-light: rgba(10,15,26,0.12);
+    --text-hi:#EDEEF2;
+    --text-lo:#8A93A8;
+    --text-ink-hi:#0A0F1A;
+    --text-ink-lo:#565143;
+    --accent:#FF6B35;
+    --accent-hi:#FF8555;
+    --sea:#3ED598;
+    --sea-dim: rgba(62,213,152,0.16);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--ink);
+    color: var(--text-hi);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background: var(--accent); color:#0A0F1A; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em; line-height:1.05; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media(max-width:700px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.16,.8,.24,1), transform .8s cubic-bezier(.16,.8,.24,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,15,26,0.7);
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1180px; margin:0 auto; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:18px; }
+  .logo-mark{ width:22px; height:22px; }
+  .nav-links{ display:flex; gap:32px; font-size:14px; color:var(--text-lo); }
+  .nav-links a:hover{ color:var(--text-hi); }
+  .nav-cta{
+    background:var(--accent); color:#0A0F1A; font-weight:700; font-size:13.5px;
+    padding:10px 20px; border-radius:100px; transition: transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--accent-hi); transform:translateY(-1px); }
+  @media(max-width:800px){ .nav-links{ display:none; } }
+
+  /* ---------- depth line signature motif ---------- */
+  .depthline{ position:relative; width:2px; background:var(--line-dark); margin:0 auto; }
+  .depthline .marker{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:11px; height:11px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 5px rgba(255,107,53,0.15);
+  }
+  .tickrow{ display:flex; align-items:center; gap:14px; justify-content:center; color:var(--text-lo); }
+  .tickrow .tick{ width:56px; height:1px; background:var(--line-dark); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; padding:180px 0 120px; text-align:center;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(255,107,53,0.10), transparent 60%),
+      var(--ink);
+    overflow:hidden;
+  }
+  .hero-eyebrow{ color:var(--accent); font-size:12px; margin-bottom:22px; display:inline-flex; align-items:center; gap:10px; }
+  .hero-eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--sea); box-shadow:0 0 0 4px var(--sea-dim); }
+  .hero h1{ font-size:clamp(38px,6vw,74px); max-width:920px; margin:0 auto 26px; font-weight:700; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p{ font-size:19px; color:var(--text-lo); max-width:560px; margin:0 auto 42px; line-height:1.6; }
+  .cta-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:70px; }
+  .btn-primary{
+    background:var(--accent); color:#0A0F1A; font-weight:700; font-size:15.5px;
+    padding:17px 30px; border-radius:100px; border:none; cursor:pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow: 0 8px 30px -8px rgba(255,107,53,0.6);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); background:var(--accent-hi); }
+  .btn-ghost{
+    color:var(--text-hi); font-weight:600; font-size:15.5px; padding:17px 26px; border-radius:100px;
+    border:1px solid var(--line-dark); transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{ border-color:rgba(237,238,242,0.4); background:rgba(255,255,255,0.03); }
+
+  /* hero depth gauge visual */
+  .gauge{ position:relative; max-width:640px; margin:0 auto; height:170px; }
+  .gauge .depthline{ height:170px; }
+  .gauge .marker{ animation: drop 3.6s ease-in-out infinite; }
+  @keyframes drop{
+    0%{ top:6%; } 45%{ top:88%; } 55%{ top:88%; } 100%{ top:6%; }
+  }
+  .gauge .rowmark{ position:absolute; left:50%; font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--text-lo); transform:translate(14px,-50%);}
+  @media(max-width:700px){ .hero{ padding:140px 0 90px; } .gauge{ display:none; } }
+
+  /* ---------- trust bar ---------- */
+  .trust{ background:var(--ink-2); border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark); padding:52px 0; }
+  .trust-label{ text-align:center; color:var(--text-lo); font-size:12px; margin-bottom:36px; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+  .stat-grid .num{ font-family:'Space Grotesk'; font-size:clamp(28px,4vw,40px); font-weight:700; color:var(--text-hi); }
+  .stat-grid .num span{ color:var(--accent); }
+  .stat-grid .lbl{ color:var(--text-lo); font-size:13px; margin-top:6px; }
+  @media(max-width:700px){ .stat-grid{ grid-template-columns:repeat(2,1fr); row-gap:36px; } }
+
+  /* ---------- section shells ---------- */
+  section{ padding:120px 0; position:relative; }
+  .section-dark{ background:var(--ink); }
+  .section-light{ background:var(--paper); color:var(--text-ink-hi); }
+  .section-light .text-lo{ color:var(--text-ink-lo); }
+  .eyebrow{ font-size:12px; margin-bottom:18px; display:block; }
+  .section-dark .eyebrow{ color:var(--accent); }
+  .section-light .eyebrow{ color:#C24A1D; }
+  .sec-head{ max-width:640px; margin-bottom:64px; }
+  .sec-head h2{ font-size:clamp(30px,4vw,46px); font-weight:700; margin-bottom:18px; }
+  .sec-head p{ font-size:17px; line-height:1.65; }
+  .section-dark .sec-head p{ color:var(--text-lo); }
+  .divider-tick{ display:flex; align-items:center; gap:16px; color:var(--text-lo); margin-bottom:56px; }
+  .divider-tick .l{ flex:1; height:1px; background:var(--line-dark); }
+  .section-light .divider-tick{ color:var(--text-ink-lo); }
+  .section-light .divider-tick .l{ background:var(--line-light); }
+
+  /* ---------- problem ---------- */
+  .problem-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); border-radius:var(--radius); overflow:hidden; }
+  .problem-card{ background:var(--ink); padding:38px; }
+  .problem-card .n{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--accent); margin-bottom:16px; display:block; }
+  .problem-card h3{ font-size:20px; margin-bottom:10px; font-weight:600; }
+  .problem-card p{ color:var(--text-lo); font-size:15px; line-height:1.6; }
+  @media(max-width:700px){ .problem-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- solution ---------- */
+  .solution-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .solution-copy h2{ font-size:clamp(28px,4vw,42px); margin-bottom:20px; }
+  .solution-copy p{ color:var(--text-lo); font-size:17px; line-height:1.7; margin-bottom:16px; }
+  .solution-copy strong{ color:var(--text-hi); }
+  .solution-visual{ background:var(--ink-2); border:1px solid var(--line-dark); border-radius:var(--radius); padding:36px; }
+  .step-line{ display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line-dark); align-items:center; }
+  .step-line:last-child{ border-bottom:none; }
+  .step-line .dot{ width:9px; height:9px; border-radius:50%; background:var(--sea); flex-shrink:0; }
+  .step-line span{ font-size:14.5px; color:var(--text-hi); }
+  @media(max-width:800px){ .solution-wrap{ grid-template-columns:1fr; gap:40px; } }
+
+  /* ---------- features ---------- */
+  .feat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .feat-card{
+    background:var(--paper-2); border:1px solid var(--line-light); border-radius:var(--radius);
+    padding:32px 28px; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .feat-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -20px rgba(10,15,26,0.25); }
+  .feat-icon{ width:38px; height:38px; margin-bottom:20px; }
+  .feat-card h3{ font-size:17px; font-weight:600; margin-bottom:8px; }
+  .feat-card p{ font-size:14.5px; color:var(--text-ink-lo); line-height:1.6; }
+  @media(max-width:800px){ .feat-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:560px){ .feat-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- before/after ---------- */
+  .ba-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .ba-card{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-dark); }
+  .ba-tag{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px; }
+  .ba-before .ba-tag{ background:#1A1310; color:#B08A6B; }
+  .ba-after .ba-tag{ background:var(--sea-dim); color:var(--sea); }
+  .ba-tag .mono{ font-size:11px; }
+  .mock{ height:280px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+  .ba-before .mock{ background:#15100D; }
+  .ba-before .bar{ height:10px; background:#3A2E25; border-radius:2px; }
+  .ba-before .bar.w1{ width:60%; } .ba-before .bar.w2{ width:85%; } .ba-before .bar.w3{ width:40%; }
+  .ba-before .btnmock{ margin-top:auto; width:110px; height:30px; background:#4A3B2E; border-radius:3px; }
+  .ba-after .mock{ background:linear-gradient(160deg,#0F1A16,#0A1512); }
+  .ba-after .bar{ height:10px; background:rgba(62,213,152,0.35); border-radius:6px; }
+  .ba-after .bar.w1{ width:55%; } .ba-after .bar.w2{ width:78%; } .ba-after .bar.w3{ width:35%; }
+  .ba-after .btnmock{ margin-top:auto; width:150px; height:38px; background:var(--sea); border-radius:100px; }
+  @media(max-width:700px){ .ba-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- process ---------- */
+  .process-track{ position:relative; }
+  .process-track .depthline{ position:absolute; left:27px; top:8px; bottom:8px; height:auto; }
+  .p-steps{ display:flex; flex-direction:column; gap:56px; }
+  .p-step{ display:grid; grid-template-columns:56px 1fr; gap:28px; align-items:flex-start; position:relative; }
+  .p-num{
+    width:56px; height:56px; border-radius:50%; background:var(--ink-2); border:1px solid var(--line-dark);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:600; font-size:18px; color:var(--accent);
+    position:relative; z-index:2;
+  }
+  .p-step h3{ font-size:21px; margin-bottom:8px; font-weight:600; }
+  .p-step p{ color:var(--text-lo); font-size:15px; max-width:480px; line-height:1.6; }
+  .p-step .time{ display:inline-block; margin-top:12px; font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--sea); }
+
+  /* ---------- pricing ---------- */
+  .price-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; margin:0 auto; }
+  .price-card{ background:var(--ink-2); border:1px solid var(--line-dark); border-radius:var(--radius); padding:38px; }
+  .price-card.hi{ border-color:var(--accent); position:relative; background:linear-gradient(180deg, rgba(255,107,53,0.06), transparent 40%), var(--ink-2); }
+  .price-badge{ position:absolute; top:-13px; left:38px; background:var(--accent); color:#0A0F1A; font-size:11px; font-weight:700; padding:5px 12px; border-radius:100px; }
+  .price-name{ font-family:'Space Grotesk'; font-size:20px; font-weight:600; margin-bottom:6px; }
+  .price-sub{ color:var(--text-lo); font-size:14px; margin-bottom:24px; }
+  .price-amt{ font-family:'Space Grotesk'; font-size:42px; font-weight:700; margin-bottom:2px; }
+  .price-amt span{ font-size:15px; color:var(--text-lo); font-weight:400; font-family:'Inter'; }
+  .price-list{ margin:26px 0 30px; display:flex; flex-direction:column; gap:12px; }
+  .price-list li{ list-style:none; display:flex; gap:10px; font-size:14.5px; color:var(--text-hi); align-items:flex-start; }
+  .price-list li::before{ content:'✓'; color:var(--sea); font-weight:700; flex-shrink:0; }
+  .price-cta{ width:100%; text-align:center; display:block; padding:15px; border-radius:100px; font-weight:700; font-size:14.5px; }
+  .price-card.hi .price-cta{ background:var(--accent); color:#0A0F1A; }
+  .price-card:not(.hi) .price-cta{ border:1px solid var(--line-dark); color:var(--text-hi); }
+  @media(max-width:700px){ .price-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .testi-card{ background:var(--paper-2); border-radius:var(--radius); padding:30px; display:flex; flex-direction:column; gap:20px; }
+  .testi-stars{ color:var(--accent); font-size:14px; letter-spacing:2px; }
+  .testi-card p.quote{ font-size:15px; line-height:1.65; color:var(--text-ink-hi); }
+  .testi-who{ display:flex; align-items:center; gap:12px; margin-top:auto; }
+  .testi-avatar{ width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:14px; }
+  .testi-name{ font-size:13.5px; font-weight:600; }
+  .testi-biz{ font-size:12px; color:var(--text-ink-lo); }
+  @media(max-width:800px){ .testi-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- final cta ---------- */
+  .final{
+    text-align:center; padding:140px 0;
+    background: radial-gradient(ellipse 800px 400px at 50% 100%, rgba(255,107,53,0.14), transparent 60%), var(--ink);
+    border-top:1px solid var(--line-dark);
+  }
+  .final h2{ font-size:clamp(32px,5vw,54px); max-width:760px; margin:0 auto 22px; font-weight:700; }
+  .final p{ color:var(--text-lo); font-size:17px; margin-bottom:40px; }
+  .final .urgency{ margin-top:26px; color:var(--text-lo); font-size:13px; display:flex; align-items:center; gap:8px; justify-content:center; }
+  .final .urgency::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--sea); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--ink-2); border-top:1px solid var(--line-dark); padding:48px 0 32px; }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .foot-links{ display:flex; gap:26px; font-size:13.5px; color:var(--text-lo); }
+  .foot-copy{ color:var(--text-lo); font-size:12.5px; margin-top:28px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="6" r="3" stroke="#FF6B35" stroke-width="1.6"/>
+        <path d="M12 9V21M12 21C7.5 21 5 17.5 5 14M12 21C16.5 21 19 17.5 19 14" stroke="#EDEEF2" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M5 13.5H8M16 13.5H19" stroke="#EDEEF2" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      Anchor Sites
+    </div>
+    <nav class="nav-links">
+      <a href="#work">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="#cta" class="nav-cta">Get Your Website</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="hero-eyebrow mono">For local businesses</span>
+    <h1 class="reveal in">A website that <em>earns trust</em><br>in the first 3 seconds.</h1>
+    <p>We design and build sleek, high-converting websites for local businesses — live in 48 hours, written and structured by AI, refined by people who know what turns visitors into customers.</p>
+    <div class="cta-row">
+      <a href="#cta" class="btn-primary">Get Your Website in 48 Hours</a>
+      <a href="#work" class="btn-ghost">See How It Works</a>
+    </div>
+
+    <div class="gauge reveal">
+      <div class="depthline">
+        <div class="marker"></div>
+      </div>
+      <div class="rowmark" style="top:6%;">0h — brief received</div>
+      <div class="rowmark" style="top:47%;">24h — build in progress</div>
+      <div class="rowmark" style="top:88%;">48h — live &amp; ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust">
+  <div class="wrap">
+    <p class="trust-label mono">Built for local businesses tired of losing customers to a bad website</p>
+    <div class="stat-grid">
+      <div class="reveal"><div class="num"><span>48h</span></div><div class="lbl">average time to launch</div></div>
+      <div class="reveal"><div class="num"><span>3.2x</span></div><div class="lbl">average increase in enquiries</div></div>
+      <div class="reveal"><div class="num"><span>100+</span></div><div class="lbl">local sites launched</div></div>
+      <div class="reveal"><div class="num"><span>4.9</span>/5</div><div class="lbl">average client rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section-dark">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">The problem</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>Your website is quietly costing you customers.</h2>
+      <p>Every day someone searches for a business like yours, finds you, and leaves without calling. Not because your business isn't good enough — because your website doesn't say so.</p>
+    </div>
+    <div class="problem-grid reveal">
+      <div class="problem-card">
+        <span class="n mono">01</span>
+        <h3>It looks outdated</h3>
+        <p>A dated design reads as a dated business. People decide whether to trust you before they've read a single word.</p>
+      </div>
+      <div class="problem-card">
+        <span class="n mono">02</span>
+        <h3>It doesn't generate leads</h3>
+        <p>No clear next step means no enquiry. A website that doesn't ask for the sale doesn't get one.</p>
+      </div>
+      <div class="problem-card">
+        <span class="n mono">03</span>
+        <h3>It loses to competitors</h3>
+        <p>The business with the sleeker site gets the call — even if their work is no better than yours.</p>
+      </div>
+      <div class="problem-card">
+        <span class="n mono">04</span>
+        <h3>It's slow, so people leave</h3>
+        <p>A slow load is a closed door. Most visitors won't wait three seconds to find out what you offer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section-dark" style="padding-top:0;">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">The solution</span><div class="l"></div></div>
+    <div class="solution-wrap">
+      <div class="solution-copy reveal">
+        <h2>One flat price. One 48-hour build. Zero guesswork.</h2>
+        <p>We pair AI with an experienced design team, so you get the speed of automation and the judgment of people who understand what makes a local customer pick up the phone.</p>
+        <p><strong>You tell us about your business once.</strong> We handle the copy, the structure, the design, and the build — and hand you a site made to be trusted, not just looked at.</p>
+      </div>
+      <div class="solution-visual reveal">
+        <div class="step-line"><div class="dot"></div><span>AI drafts your copy and layout in minutes</span></div>
+        <div class="step-line"><div class="dot"></div><span>Our designers refine it for your industry</span></div>
+        <div class="step-line"><div class="dot"></div><span>Your site is built, tested, and optimised</span></div>
+        <div class="step-line"><div class="dot" style="background:var(--accent);"></div><span>You review, approve, and go live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-light" id="features">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">What you get</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>Every site is built to do one job: get you customers.</h2>
+      <p class="text-lo">Not a portfolio piece. A working part of your business.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>AI-written, conversion-first copy</h3>
+        <p>Every headline and page is written to move a visitor toward calling, booking, or buying — not just to fill space.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="#FF6B35" stroke-width="1.8"/><path d="M11 19h2" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Mobile-first by default</h3>
+        <p>Most local customers find you on their phone. Your site is designed for that screen first, not as an afterthought.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><path d="M12 21C7.5 21 4 17.5 4 13C4 8.5 8 4 12 4C16 4 20 8.5 20 13C20 17.5 16.5 21 12 21Z" stroke="#FF6B35" stroke-width="1.8"/><path d="M12 9v4l3 2" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Built to convert, not just impress</h3>
+        <p>Layout, colour, and copy are chosen to guide visitors to a decision — enquiries and bookings, not just compliments.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#FF6B35" stroke-width="1.8"/><path d="M20 20l-4.5-4.5" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>SEO-ready from day one</h3>
+        <p>Clean structure and fast pages so search engines — and customers — can actually find you.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="#FF6B35" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Fast load speed</h3>
+        <p>Every site is built lean, so it loads in an instant — before your visitor decides to leave.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="#FF6B35" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Easy to update, anytime</h3>
+        <p>Change your hours, prices, or photos in minutes — no developer, no waiting, no extra invoice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section-dark">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">The transformation</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>From overlooked to unmissable.</h2>
+      <p>Same business. Same story. A completely different first impression.</p>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba-card ba-before">
+        <div class="ba-tag"><span class="mono">Before</span><span class="mono">2014-era build</span></div>
+        <div class="mock">
+          <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+          <div class="btnmock"></div>
+        </div>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-tag"><span class="mono">After</span><span class="mono">Anchor Sites</span></div>
+        <div class="mock">
+          <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+          <div class="btnmock"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-dark" id="work">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">The process</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>Three steps. No back-and-forth. No delays.</h2>
+    </div>
+    <div class="process-track reveal">
+      <div class="depthline"></div>
+      <div class="p-steps">
+        <div class="p-step">
+          <div class="p-num">1</div>
+          <div><h3>Tell us about your business</h3><p>A short form — what you do, who you serve, and what makes you worth choosing. Ten minutes, no jargon.</p><span class="time mono">Day 0</span></div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">2</div>
+          <div><h3>We build your site</h3><p>AI drafts the copy and layout, our team refines it for your industry, and we assemble a site made to convert.</p><span class="time mono">Day 0–1</span></div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">3</div>
+          <div><h3>You go live in 48 hours</h3><p>Review it, request changes if you want them, and publish. Your new site starts working immediately.</p><span class="time mono">Day 2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-dark" id="pricing">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">Pricing</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>Simple pricing. No surprises.</h2>
+      <p>One flat fee. Everything you need to go live — nothing you don't.</p>
+    </div>
+    <div class="price-wrap reveal">
+      <div class="price-card">
+        <div class="price-name">Launch</div>
+        <div class="price-sub">For businesses ready to look the part</div>
+        <div class="price-amt">£499 <span>one-time</span></div>
+        <ul class="price-list">
+          <li>5-page website, built in 48 hours</li>
+          <li>AI-written, conversion-focused copy</li>
+          <li>Mobile-first, fast-loading design</li>
+          <li>Basic SEO setup</li>
+          <li>1 round of revisions</li>
+        </ul>
+        <a href="#cta" class="price-cta">Choose Launch</a>
+      </div>
+      <div class="price-card hi">
+        <div class="price-badge">Most chosen</div>
+        <div class="price-name">Launch+</div>
+        <div class="price-sub">For businesses that want ongoing support</div>
+        <div class="price-amt">£799 <span>+ £39/mo</span></div>
+        <ul class="price-list">
+          <li>Everything in Launch</li>
+          <li>Booking / enquiry form built in</li>
+          <li>Priority 48-hour build slot</li>
+          <li>Unlimited content updates</li>
+          <li>Monthly performance check-in</li>
+        </ul>
+        <a href="#cta" class="price-cta">Choose Launch+</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-light" id="reviews">
+  <div class="wrap">
+    <div class="divider-tick"><span class="mono">In their words</span><div class="l"></div></div>
+    <div class="sec-head reveal">
+      <h2>Local businesses, real results.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"We went live on a Thursday and had three enquiries by the weekend. Our old site hadn't done that in a month."</p>
+        <div class="testi-who"><div class="testi-avatar">RM</div><div><div class="testi-name">Rosa Martinez</div><div class="testi-biz">Owner, Casa Martinez Kitchen</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"I sent one form and had a finished site two days later. I didn't have to explain what I do twice — it was just there."</p>
+        <div class="testi-who"><div class="testi-avatar">DK</div><div><div class="testi-name">Daniel Kerr</div><div class="testi-biz">Founder, Kerr & Sons Plumbing</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"Clients used to ask if we were still open. Nobody's asked that since the new site went up."</p>
+        <div class="testi-who"><div class="testi-avatar">JP</div><div><div class="testi-name">Jade Parkin</div><div class="testi-biz">Director, Parkin Physiotherapy</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <span class="eyebrow mono" style="color:var(--accent);">Ready when you are</span>
+    <h2>Your next customer is searching right now.<br>Will they find a site they trust?</h2>
+    <p>Tell us about your business today — your new site can be live before the weekend.</p>
+    <a href="#" class="btn-primary">Get Your Website This Week</a>
+    <div class="urgency">Limited 48-hour build slots available this week</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="6" r="3" stroke="#FF6B35" stroke-width="1.6"/>
+          <path d="M12 9V21M12 21C7.5 21 5 17.5 5 14M12 21C16.5 21 19 17.5 19 14" stroke="#EDEEF2" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M5 13.5H8M16 13.5H19" stroke="#EDEEF2" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Anchor Sites
+      </div>
+      <div class="foot-links">
+        <a href="#work">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Anchor Sites. Websites for local businesses, built in 48 hours.</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
